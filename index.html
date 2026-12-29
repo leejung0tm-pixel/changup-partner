@@ -353,9 +353,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue); outline-offs
   .phone-card{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 26px}
   .phone-actions{display:flex; margin-top:0; flex:none}
 }
-@media (min-width:900px){
+@media (min-width:1024px){
   .phone-list{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px}
   .phone-card{display:block; padding:22px}
+  .phone-number{font-size:clamp(24px, 2.9vw, 30px)}
   .phone-actions{display:grid; grid-template-columns:1fr 1fr; margin-top:16px}
 }
 
