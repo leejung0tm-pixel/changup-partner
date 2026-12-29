@@ -93,9 +93,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue); outline-offs
 .header-call{
   margin-left:auto;
   display:inline-flex; align-items:center; gap:6px;
-  height:44px; padding:0 15px; border-radius:999px;
+  height:44px; padding:0 15px; border-radius:999px; border:0;
   background:var(--blue-tint); color:var(--blue-strong);
-  text-decoration:none; font-size:15px; font-weight:700; white-space:nowrap;
+  font-family:inherit; text-decoration:none; font-size:15px; font-weight:700; white-space:nowrap;
+  cursor:pointer;
 }
 .header-call .ico{width:18px; height:18px}
 .header-call:active{background:#D5E5FF}
@@ -377,15 +378,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue); outline-offs
 }
 .cta-inner{max-width:1080px; margin:0 auto; padding:0 16px; display:flex; gap:8px; align-items:stretch}
 .cta-call{
-  flex:1 1 auto; min-width:0; height:56px;
+  flex:1 1 auto; min-width:0; height:56px; padding:0 10px; border:0;
   border-radius:16px; background:var(--blue); color:#fff;
+  font-family:inherit; cursor:pointer;
   text-decoration:none; display:flex; align-items:center; justify-content:center; gap:10px;
   transition:background-color .15s ease, transform .1s ease;
 }
 .cta-call:active{background:var(--blue-strong); transform:scale(.99)}
 .cta-call .ico{width:22px; height:22px}
 .cta-call-text{display:flex; flex-direction:column; line-height:1.22; text-align:left}
-.cta-call-text strong{font-size:17px; font-weight:800; letter-spacing:-0.01em; font-variant-numeric:tabular-nums}
+.cta-call-text strong{font-size:16px; font-weight:800; letter-spacing:-0.01em; font-variant-numeric:tabular-nums}
 .cta-call-text small{font-size:12px; font-weight:600; color:#fff}
 .cta-sms{
   flex:none; height:56px; padding:0 16px; border-radius:16px; border:0;
@@ -471,6 +473,26 @@ body.lb-open{overflow:hidden}
   .sheet-sms{display:inline-flex}
 }
 .sheet-close{margin-top:8px}
+.sheet-x{
+  position:absolute; top:12px; right:12px;
+  width:44px; height:44px; border-radius:50%; border:0;
+  background:var(--surface); color:var(--sub);
+  display:grid; place-items:center; cursor:pointer;
+}
+.sheet-x:active{background:var(--line)}
+.sheet-x .ico{width:20px; height:20px}
+.call-list{display:grid; gap:10px; margin:16px 0 4px}
+.call-card{background:var(--surface); border-radius:18px; padding:14px 14px 12px}
+.call-label{display:block; font-size:13.5px; font-weight:700; color:var(--sub); line-height:1.4}
+.call-number{
+  display:block; margin-top:2px;
+  font-size:24px; font-weight:800; letter-spacing:-0.02em; line-height:1.3;
+  font-variant-numeric:tabular-nums;
+  -webkit-user-select:text; user-select:text;
+}
+.call-actions{display:grid; grid-template-columns:1.2fr 1fr; gap:8px; margin-top:10px}
+.call-actions .btn{min-height:46px; padding-left:10px; padding-right:10px; font-size:15px}
+.call-actions .btn .ico{width:18px; height:18px}
 @media (min-width:600px){
   .sheet{align-items:center}
   .sheet-panel{border-radius:24px; padding-bottom:20px}
@@ -510,10 +532,10 @@ body.lb-open{overflow:hidden}
       <a href="#blog">블로그</a>
       <a href="#contact">상담 문의</a>
     </nav>
-    <a class="header-call" href="tel:010-4127-9898">
+    <button class="header-call" type="button" data-call aria-haspopup="dialog">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span>전화 상담</span>
-    </a>
+    </button>
   </div>
 </header>
 
@@ -531,10 +553,10 @@ body.lb-open{overflow:hidden}
           <p class="hero-lead">토스프론트2 · 카드단말기 · 포스기<br>설치부터 관리까지</p>
           <p class="hero-tagline">언제 어디서든 사장님을 위한 진실한 파트너</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="tel:010-4127-9898">
+            <button class="btn btn-primary btn-lg" type="button" data-call aria-haspopup="dialog">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>전화 상담</span>
-            </a>
+            </button>
             <button class="btn btn-outline btn-lg" type="button" data-sms>
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span>문자 상담</span>
@@ -1578,13 +1600,13 @@ body.lb-open{overflow:hidden}
 <!-- 하단 고정 CTA -->
 <nav class="cta-bar" aria-label="빠른 상담">
   <div class="cta-inner">
-    <a class="cta-call" href="tel:010-4127-9898">
+    <button class="cta-call" type="button" data-call aria-haspopup="dialog">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span class="cta-call-text">
-        <strong>010-4127-9898</strong>
-        <small>전화 상담 · 24시간</small>
+        <strong>전화 상담 · 번호 선택</strong>
+        <small>24시간 상담</small>
       </span>
-    </a>
+    </button>
     <button class="cta-sms" type="button" data-sms aria-label="010-4127-9898 문자로 상담하기">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>문자</span>
@@ -1639,6 +1661,64 @@ body.lb-open{overflow:hidden}
       </a>
     </div>
     <button class="btn btn-ghost btn-block sheet-close" type="button" data-sheet-close>닫기</button>
+  </div>
+</div>
+
+<!-- 전화 상담 번호 선택 시트 -->
+<div class="sheet" id="call-sheet" role="dialog" aria-modal="true" aria-labelledby="call-title" hidden>
+  <div class="sheet-backdrop" data-call-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-x" type="button" aria-label="전화 상담 시트 닫기" data-call-close>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 class="sheet-title" id="call-title">전화 상담 · 번호 선택</h2>
+    <p class="sheet-lead">걸고 싶은 번호를 눌러 바로 전화하거나 번호를 복사하세요.</p>
+    <div class="call-list">
+      <div class="call-card">
+        <span class="call-label">상담 전화</span>
+        <span class="call-number">010-4127-9898</span>
+        <div class="call-actions">
+          <a class="btn btn-primary" href="tel:010-4127-9898" data-call-close>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>전화 걸기</span>
+          </a>
+          <button class="btn btn-ghost" type="button" data-copy="010-4127-9898">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-text">번호 복사</span>
+          </button>
+        </div>
+      </div>
+      <div class="call-card">
+        <span class="call-label">상담 전화</span>
+        <span class="call-number">010-9250-9890</span>
+        <div class="call-actions">
+          <a class="btn btn-primary" href="tel:010-9250-9890" data-call-close>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>전화 걸기</span>
+          </a>
+          <button class="btn btn-ghost" type="button" data-copy="010-9250-9890">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-text">번호 복사</span>
+          </button>
+        </div>
+      </div>
+      <div class="call-card">
+        <span class="call-label">대표번호 / A/S</span>
+        <span class="call-number">054-281-9898</span>
+        <div class="call-actions">
+          <a class="btn btn-primary" href="tel:054-281-9898" data-call-close>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>전화 걸기</span>
+          </a>
+          <button class="btn btn-ghost" type="button" data-copy="054-281-9898">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-text">번호 복사</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-block sheet-close" type="button" data-call-close>닫기</button>
   </div>
 </div>
 
@@ -1721,9 +1801,11 @@ body.lb-open{overflow:hidden}
     if (t.closest('.lb-next')) { render(current + 1); }
   });
 
-  /* ---------- 문자 상담 시트 ---------- */
+  /* ---------- 문자 상담 시트 / 전화 상담 번호 선택 시트 ---------- */
   var sheet = document.getElementById('sms-sheet');
+  var callSheet = document.getElementById('call-sheet');
   var sheetLastFocus = null;
+  var callLastFocus = null;
 
   function trapFocus(container, e) {
     var focusables = container.querySelectorAll('button, a[href]');
@@ -1740,6 +1822,7 @@ body.lb-open{overflow:hidden}
   }
 
   function openSheet() {
+    if (callSheet && !callSheet.hidden) callSheet.hidden = true;
     sheetLastFocus = document.activeElement;
     sheet.hidden = false;
     document.body.classList.add('lb-open');
@@ -1749,9 +1832,26 @@ body.lb-open{overflow:hidden}
 
   function closeSheet() {
     sheet.hidden = true;
-    if (lb.hidden) document.body.classList.remove('lb-open');
+    if (lb.hidden && (!callSheet || callSheet.hidden)) document.body.classList.remove('lb-open');
     if (sheetLastFocus && typeof sheetLastFocus.focus === 'function') {
       sheetLastFocus.focus();
+    }
+  }
+
+  function openCallSheet() {
+    if (!sheet.hidden) sheet.hidden = true;
+    callLastFocus = document.activeElement;
+    callSheet.hidden = false;
+    document.body.classList.add('lb-open');
+    var firstCall = callSheet.querySelector('.call-actions a, .call-actions button');
+    if (firstCall) firstCall.focus();
+  }
+
+  function closeCallSheet() {
+    callSheet.hidden = true;
+    if (lb.hidden && sheet.hidden) document.body.classList.remove('lb-open');
+    if (callLastFocus && typeof callLastFocus.focus === 'function') {
+      callLastFocus.focus();
     }
   }
 
@@ -1760,8 +1860,17 @@ body.lb-open{overflow:hidden}
     smsBtns[k].addEventListener('click', openSheet);
   }
 
+  var callBtns = document.querySelectorAll('[data-call]');
+  for (var c = 0; c < callBtns.length; c++) {
+    callBtns[c].addEventListener('click', openCallSheet);
+  }
+
   sheet.addEventListener('click', function (e) {
     if (e.target.closest('[data-sheet-close]')) closeSheet();
+  });
+
+  callSheet.addEventListener('click', function (e) {
+    if (e.target.closest('[data-call-close]')) closeCallSheet();
   });
 
   document.addEventListener('keydown', function (e) {
@@ -1782,6 +1891,14 @@ body.lb-open{overflow:hidden}
         closeSheet();
       } else if (e.key === 'Tab') {
         trapFocus(sheet, e);
+      }
+      return;
+    }
+    if (!callSheet.hidden) {
+      if (e.key === 'Escape') {
+        closeCallSheet();
+      } else if (e.key === 'Tab') {
+        trapFocus(callSheet, e);
       }
     }
   });
