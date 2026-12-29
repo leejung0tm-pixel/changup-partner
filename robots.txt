@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leejung0tm-pixel.github.io/changup-partner/sitemap.xml
